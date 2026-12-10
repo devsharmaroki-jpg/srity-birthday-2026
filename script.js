@@ -194,7 +194,7 @@ function playBirthdayVoice() {
     );
 
     const message = new SpeechSynthesisUtterance(
-        "Happy Birthday 2..you... Happy Birthday dear..Srity... "
+        "Happy Birthday 2..you...  "
     );
 
     if (femaleVoice) {
