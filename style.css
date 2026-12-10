@@ -1,0 +1,815 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #30152d, #100b18 75%);
+    color: white;
+}
+
+.welcome-container {
+    text-align: center;
+    padding: 40px 25px;
+    width: 90%;
+    max-width: 650px;
+    animation: fadeIn 2s ease;
+}
+
+.small-text {
+    color: #ff9acb;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(45px, 9vw, 75px);
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+h1 span {
+    color: #ff75b5;
+    text-shadow: 0 0 25px #ff4fa3;
+}
+
+.message {
+    color: #d8c8d8;
+    font-size: 17px;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+    line-height: 1.7;
+}
+
+button {
+    padding: 17px 35px;
+    border: 1px solid #ff9acb;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff4fa3, #a52d80);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff4fa355;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 40px #ff4fa3;
+}
+
+.footer-text {
+    margin-top: 60px;
+    color: #a99aaa;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .small-text {
+        letter-spacing: 3px;
+        font-size: 10px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    button {
+        padding: 15px 22px;
+        font-size: 12px;
+    }
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatHeart 6s linear forwards;
+    z-index: 0;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.birthday-cake {
+    margin: 45px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: cakeBounce 2s infinite ease-in-out;
+}
+
+.candle {
+    font-size: 45px;
+    margin-bottom: -5px;
+    animation: candleGlow 1s infinite alternate;
+}
+
+.cake-top {
+    width: 100px;
+    height: 35px;
+    background: #ff8fbd;
+    border-radius: 50%;
+}
+
+.cake-middle {
+    width: 130px;
+    height: 45px;
+    background: #d94f91;
+    border-radius: 10px 10px 20px 20px;
+    margin-top: -8px;
+}
+
+.cake-bottom {
+    width: 155px;
+    height: 35px;
+    background: #ffb6d5;
+    border-radius: 10px 10px 18px 18px;
+    margin-top: -2px;
+}
+
+@keyframes cakeBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes candleGlow {
+    from {
+        filter: drop-shadow(0 0 3px #ffcc55);
+    }
+
+    to {
+        filter: drop-shadow(0 0 18px #ffcc55);
+    }
+}
+
+.letter-box {
+    display: none;
+    margin: 30px auto;
+    padding: 25px;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #ff75b5;
+    border-radius: 20px;
+    color: white;
+    line-height: 1.8;
+}
+
+.letter-box.show {
+    display: block;
+}
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-items: flex-start;
+}
+
+.welcome-container {
+    margin: auto;
+    padding: 60px 20px;
+    min-height: 100vh;
+}
+
+.letter-box {
+    display: none;
+    width: 100%;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 35px 28px;
+    background: linear-gradient(145deg, #351c35, #211326);
+    border: 1px solid rgba(255, 117, 181, 0.6);
+    border-radius: 22px;
+    box-shadow: 0 10px 40px rgba(255, 79, 163, 0.15);
+    color: #fce7f3;
+    text-align: left;
+    line-height: 2;
+    animation: fadeIn 1s ease;
+}
+
+.letter-box.show {
+    display: block;
+}
+
+.letter-box h2 {
+    text-align: center;
+    color: #ff85bd;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+.letter-box p {
+    font-size: 15px;
+    line-height: 2;
+}
+
+@media (max-width: 500px) {
+    .welcome-container {
+        padding: 45px 18px;
+    }
+
+    .letter-box {
+        padding: 25px 20px;
+    }
+
+    .letter-box p {
+        font-size: 14px;
+    }
+}
+.letter-box {
+    display: none;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    background: linear-gradient(145deg, #3b2039, #211326);
+    border: 1px solid #ff75b5;
+    border-radius: 22px;
+    color: #ffe4f0;
+    text-align: left;
+    line-height: 2.2;
+    box-shadow: 0 10px 40px #ff4fa322;
+}
+
+.letter-box.show {
+    display: block;
+    animation: letterOpen 1s ease;
+}
+
+.letter-box h2 {
+    text-align: center;
+    color: #ff85bd;
+    margin-bottom: 25px;
+}
+
+.letter-box p {
+    white-space: pre-line;
+    font-size: 16px;
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+@media (max-width: 600px) {
+    body {
+        align-items: center;
+    }
+
+    .welcome-container {
+        width: 100%;
+        margin: auto;
+        text-align: center;
+    }
+}
+@media (max-width: 600px) {
+    body {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .welcome-container {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 45px 20px;
+    }
+}
+/* Mobile Screen Center Alignment */
+@media (max-width: 600px) {
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .welcome-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+
+        margin: 0 auto;
+        padding: 35px 18px;
+        text-align: center;
+    }
+
+    .birthday-cake {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .message {
+        width: 100%;
+        text-align: center;
+    }
+
+    #letterBtn {
+        margin: 20px auto;
+    }
+}
+@media (max-width: 600px) {
+
+    body {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .welcome-container {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        height: auto;
+        margin: 0 auto;
+        padding: 45px 18px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 42px;
+        line-height: 1.3;
+    }
+
+    .birthday-cake {
+        margin: 40px auto;
+    }
+
+    .message {
+        text-align: center;
+    }
+}
+/* Premium Bengali Letter Design */
+
+.letter-box {
+    display: none;
+    width: 100%;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 35px 30px;
+    background: linear-gradient(145deg, #fff0f6, #ffe0ed);
+    border: 2px solid #ff9acb;
+    border-radius: 22px;
+    color: #573047;
+    text-align: left;
+    line-height: 2;
+    box-shadow: 0 10px 40px rgba(255, 79, 163, 0.2);
+}
+
+.letter-box.show {
+    display: block;
+    animation: letterOpen 1s ease;
+}
+
+.letter-decoration {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.letter-box h2 {
+    text-align: center;
+    color: #d63384;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.letter-divider {
+    text-align: center;
+    color: #e7549b;
+    margin-bottom: 25px;
+}
+
+.letter-box p {
+    font-family: "Noto Serif Bengali", "Hind Siliguri", sans-serif;
+    font-size: 16px;
+    line-height: 2.1;
+    margin-bottom: 17px;
+}
+
+.letter-box h3 {
+    text-align: center;
+    color: #d63384;
+    font-size: 20px;
+    margin: 25px 0;
+}
+
+.letter-signature {
+    text-align: right;
+    border-top: 1px dashed #e99abb;
+    padding-top: 20px;
+    margin-top: 25px;
+    line-height: 2;
+}
+
+.letter-signature span {
+    color: #c02672;
+    font-weight: bold;
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .letter-box {
+        padding: 25px 20px;
+        margin: 25px auto;
+    }
+
+    .letter-box p {
+        font-size: 15px;
+    }
+
+    .letter-box h2 {
+        font-size: 24px;
+    }
+}
+/* Srity Special Photo Section */
+
+.special-photo {
+    width: 100%;
+    max-width: 400px;
+    margin: 55px auto;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #35172f, #1b1022);
+    border: 1px solid rgba(255, 117, 181, 0.3);
+    box-shadow: 0 0 35px rgba(255, 79, 163, 0.12);
+    animation: fadeIn 1.5s ease;
+}
+
+.photo-frame {
+    width: 220px;
+    height: 260px;
+    margin: 0 auto 25px;
+    padding: 7px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff75b5, #ffb6d5, #a52d80);
+    box-shadow: 0 0 30px rgba(255, 79, 163, 0.45);
+    overflow: hidden;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 19px;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.photo-frame img:hover {
+    transform: scale(1.06);
+}
+
+.special-photo h2 {
+    color: #ff85bd;
+    font-size: 23px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px #ff4fa355;
+}
+
+.special-photo p {
+    color: #e8cddd;
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .special-photo {
+        max-width: 100%;
+        padding: 25px 15px;
+        margin: 40px auto;
+    }
+
+    .photo-frame {
+        width: 200px;
+        height: 240px;
+    }
+}
+/* Premium Welcome Animations */
+
+.small-text {
+    animation: slideDown 1.2s ease both;
+}
+
+.welcome-container h1 {
+    animation: titleReveal 1.5s ease both;
+}
+
+.welcome-container .message {
+    animation: messageReveal 1.8s ease both;
+}
+
+#surpriseBtn {
+    animation: buttonGlow 2s ease-in-out infinite;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes messageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 0 15px #ff4fa355;
+    }
+    50% {
+        box-shadow: 0 0 35px #ff4fa3;
+    }
+}
+/* Special Love Letter Button */
+
+#letterBtn {
+    position: relative;
+    padding: 16px 32px;
+    margin: 25px auto;
+    border: 1px solid #ff9acb;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff75b5, #c02672);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px #ff4fa355;
+    transition: all 0.4s ease;
+    animation: letterPulse 2s infinite;
+}
+
+#letterBtn::before {
+    content: "💌";
+    margin-right: 10px;
+    font-size: 19px;
+}
+
+#letterBtn:hover {
+    transform: translateY(-5px) scale(1.06);
+    box-shadow: 0 0 35px #ff4fa3;
+}
+
+@keyframes letterPulse {
+    0%, 100% {
+        box-shadow: 0 0 15px #ff4fa355;
+    }
+    50% {
+        box-shadow: 0 0 30px #ff4fa3;
+    }
+}
+/* PREMIUM ENVELOPE ANIMATION */
+
+.letter-envelope {
+    position: relative;
+    width: 250px;
+    height: 165px;
+    margin: 35px auto;
+
+    display: none;
+
+    perspective: 1000px;
+}
+
+.letter-envelope.visible {
+    display: block;
+    animation: envelopeAppear 0.8s ease both;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #ff9acb;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.envelope-letter {
+    position: absolute;
+    width: 85%;
+    height: 125px;
+    left: 7.5%;
+    bottom: 5px;
+
+    background: #fff0f6;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 38px;
+
+    z-index: 2;
+
+    transition: transform 1s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        #ff75b5,
+        #d63384
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 65%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: 8px;
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        #ffd0e5,
+        #ff8fbd
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 65%
+    );
+
+    transform-origin: top;
+    transition: transform 0.9s ease;
+
+    z-index: 4;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 55px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 27px;
+    z-index: 5;
+
+    transition: opacity 0.3s ease;
+}
+
+/* OPEN ENVELOPE */
+
+.letter-envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.letter-envelope.opened .envelope-letter {
+    transform: translateY(-105px);
+}
+
+.letter-envelope.opened .envelope-heart {
+    opacity: 0;
+}
+
+/* ENVELOPE APPEAR */
+
+@keyframes envelopeAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .letter-envelope {
+        width: 215px;
+        height: 145px;
+    }
+
+    .envelope-letter {
+        height: 110px;
+    }
+
+}
